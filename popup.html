@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Planner Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">✈</span>
+          <span class="logo-text">TravelAgent</span>
+        </div>
+        <div id="backend-badge" class="backend-badge hidden"></div>
+      </div>
+      <div class="header-right">
+        <button id="toggle-settings" class="btn-ghost">⚙ Settings</button>
+      </div>
+    </header>
+
+    <!-- Settings panel -->
+    <div id="settings-panel" class="settings-panel hidden">
+      <div class="settings-row">
+        <label class="settings-label">Gemini API Key</label>
+        <input id="api-key" type="password" class="settings-input" placeholder="AIza… (leave blank to use Ollama)" />
+      </div>
+      <div class="settings-note">
+        Uses <strong>Gemini 2.0 Flash</strong> by default. Falls back to <strong>Ollama</strong> if key is absent or invalid.
+        Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a><br><br>
+        <strong>Ollama users:</strong> You must set <code>OLLAMA_ORIGINS=*</code> to allow Chrome extension access:<br>
+        <code>OLLAMA_ORIGINS=* ollama serve</code>
+      </div>
+    </div>
+
+    <!-- Query input -->
+    <div class="query-section">
+      <div class="query-examples">
+        <span class="example-chip" data-q="Plan a 5-day trip to Tokyo in July. I love street food and temples.">Tokyo · 5d · Food+Temples</span>
+        <span class="example-chip" data-q="Plan a 7-day trip to Bali in October. Interested in temples, nature and local food.">Bali · 7d · Nature+Temples</span>
+        <span class="example-chip" data-q="Plan a 4-day trip to Paris in April. I'm into art, cafés and architecture.">Paris · 4d · Art+Cafés</span>
+        <span class="example-chip" data-q="Plan a 3-day trip to Barcelona in June. I love food, nightlife and Gothic architecture.">Barcelona · 3d · Food+Culture</span>
+      </div>
+
+      <div class="input-row">
+        <textarea
+          id="query"
+          class="query-input"
+          placeholder="e.g. Plan a 5-day trip to Tokyo in July. I love street food and temples…"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="action-row">
+        <button id="plan-btn" class="btn-primary">
+          <span>Plan My Trip</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button id="export-btn" class="btn-export hidden">
+          <span>⬇ Export LLM Logs</span>
+        </button>
+        <button id="clear-btn" class="btn-ghost hidden">✕ Clear</button>
+      </div>
+    </div>
+
+    <!-- Reasoning chain -->
+    <div class="chain-section">
+      <div class="chain-header">
+        <span class="chain-title">Agent Reasoning Chain</span>
+        <span class="chain-subtitle" id="step-counter"></span>
+      </div>
+      <div id="reasoning-chain" class="reasoning-chain">
+        <div class="empty-state">
+          <div class="empty-icon">🗺️</div>
+          <div class="empty-text">Your agent's reasoning will appear here step by step</div>
+          <div class="empty-sub">Each tool call, result, and thought shown live</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="tools.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
